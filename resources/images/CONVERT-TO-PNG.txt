@@ -1,0 +1,5 @@
+Run:
+
+for f in *.svg; do rsvg-convert -a -w 240 -h 240 "$f" -o "${f%.svg}.png"; done
+
+To convert everything in here to a png file, preserving file name and using exactly 240x240 pixel, whilst also preserving aspect ratio if it's not exactly square.
