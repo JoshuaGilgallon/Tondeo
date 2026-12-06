@@ -29,7 +29,7 @@ auto settings_row(auto lead, std::string title, auto trail) {
   );
 
   return momentary_button(button_face(
-    layer(content, box(rgba(255, 255, 255, 255))), // normal state
+    content, // normal state
     layer(content, box(rgba(245, 245, 247, 255))) // while pressed
   ));
 }
@@ -40,16 +40,19 @@ auto divider() {
 
 auto card(auto rows) {
   return layer(
-    margin({1, 1, 1, 1}, rows),
-    draw([](context const& ctx)
-    {
+    draw([](context const& ctx) {
       auto& cnv = ctx.canvas;
       cnv.add_round_rect(ctx.bounds.inset(0.5, 0.5), 10);
-      cnv.fill_style(rgba(255, 255, 255, 255));
-      cnv.fill_preserve();
       cnv.line_width(1);
       cnv.stroke_style(rgba(227, 229, 233, 255));
       cnv.stroke();
+    }),
+    margin({1, 1, 1, 1}, rows),
+    draw([](context const& ctx) {
+      auto& cnv = ctx.canvas;
+      cnv.add_round_rect(ctx.bounds, 10);
+      cnv.fill_style(rgba(255, 255, 255, 255));
+      cnv.fill();
     })
   );
 }
@@ -117,11 +120,11 @@ auto make_about_page() {
                .font_color(rgba(91, 96, 106, 255))
          ),
          vspace(14),
-         align_center(hsize(50, version_pill)),
-         vspace(28),
-         align_center(hsize(360, card(vtile(notes, divider(), issue, divider(), licence)))),
+         align_center(version_pill),
          vspace(40),
-         align_center(htile_spaced(15, hsize(200, source), hsize(200, website)))
+         align_center(htile_spaced(15, hsize(200, source), hsize(200, website))),
+         vspace(28),
+         align_center(hsize(415, card(vtile(notes, divider(), issue, divider(), licence))))
       )
    );
 }
