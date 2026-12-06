@@ -120,7 +120,7 @@ auto make_about_page() {
                .font_color(rgba(91, 96, 106, 255))
          ),
          vspace(14),
-         align_center(version_pill),
+         align_center(hmin(version_pill)),
          vspace(40),
          align_center(htile_spaced(15, hsize(200, source), hsize(200, website))),
          vspace(28),
@@ -136,7 +136,9 @@ int main(int argc, char* argv[]) {
    set_theme(t);
 
    app _app("Tondeo");
-   window _win(_app.name());
+   window _win(_app.name(),
+       window::with_title | window::closable | window::miniaturizable, // note - this won't stop resizing due to another cycfi::elements bug which I will open a PR for soon
+       rect{0, 0, 680, 760});
    init_resources();
    _win.on_close = [&_app]() { _app.stop(); };
 
