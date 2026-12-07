@@ -58,23 +58,31 @@ auto card(auto rows) {
 }
 
 auto make_about_page() {
-    auto source = momentary_button(
+    auto source = momentary_button(button_face(
        button_styler{"Open Source"}
           .body_color(rgba(232, 232, 237, 255))
           .text_color(rgba(29, 29, 31, 255))
           .corner_radius(12)
           .icon(icons::code)
           .icon_left()
-          // .icon_color(rgba(29, 29, 31, 255)) ---- Waiting for fix so it won't bug https://github.com/cycfi/elements/pull/467
+          .icon_color(rgba(29, 29, 31, 255)) 
+          .margin({20, 14, 20, 14}),
+       button_styler{"Open Source"}
+          .body_color(rgba(221, 225, 230, 255))
+          .text_color(rgba(29, 29, 31, 255))
+          .corner_radius(12)
+          .icon(icons::code)
+          .icon_left()
+          .icon_color(rgba(29, 29, 31, 255)) 
           .margin({20, 14, 20, 14})
-    );
+    ));
     auto website = momentary_button(
        button_styler{"Website"}
           .body_color(rgba(0, 99, 200, 255))
           .text_color(rgba(255, 255, 255, 255))
           .icon(icons::globe)
           .icon_left()
-          // .icon_color(rgba(255, 255, 255, 255)) ---- Waiting for fix so it won't bug https://github.com/cycfi/elements/pull/467
+          .icon_color(rgba(255, 255, 255, 255))
           .corner_radius(12)
           .margin({20, 14, 20, 14})
     );
@@ -85,7 +93,7 @@ auto make_about_page() {
           .text_color(rgba(0, 88, 179, 255))
           .icon(icons::paste)
           .icon_right()
-          // .icon_color(rgba(230, 239, 250, 200)) ---- Waiting for fix so it won't bug https://github.com/cycfi/elements/pull/467
+          .icon_color(rgba(0, 88, 179, 255))
           .corner_radius(14)
     );
 
